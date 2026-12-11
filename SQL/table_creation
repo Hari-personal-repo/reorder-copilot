@@ -1,0 +1,40 @@
+USE CATALOG `ro-copilot-catalog`;
+
+--SKU Master
+CREATE OR REPLACE TABLE `reorder-dev`.`sku_master` AS
+SELECT * FROM read_files(
+    '/Volumes/ro-copilot-catalog/reorder-dev/reorder-dev-volume/sku_master.csv',
+    format => 'csv',
+    header => true
+);
+
+--Sales Daily
+CREATE OR REPLACE TABLE `reorder-dev`.`sales_daily` AS
+SELECT * FROM read_files(
+    '/Volumes/ro-copilot-catalog/reorder-dev/reorder-dev-volume/sales_daily.csv',
+    format => 'csv',
+    header => true
+);
+
+--Inventory Snapshot
+CREATE OR REPLACE TABLE `reorder-dev`.`inventory_snapshot` AS
+SELECT * FROM read_files(
+    '/Volumes/ro-copilot-catalog/reorder-dev/reorder-dev-volume/inventory_snapshot.csv',
+    format => 'csv',
+    header => true
+);
+
+--QA Tables
+CREATE OR REPLACE TABLE `reorder-qa`.`sku_master` AS SELECT * FROM `reorder-dev`.`sku_master`;
+CREATE OR REPLACE TABLE `reorder-qa`.`sales_daily` AS SELECT * FROM `reorder-dev`.`sales_daily`;
+CREATE OR REPLACE TABLE `reorder-qa`.`inventory_snapshot` AS SELECT * FROM `reorder-dev`.`inventory_snapshot`;
+
+--UAT Tables
+CREATE OR REPLACE TABLE `reorder-uat`.`sku_master` AS SELECT * FROM `reorder-dev`.`sku_master`;
+CREATE OR REPLACE TABLE `reorder-uat`.`sales_daily` AS SELECT * FROM `reorder-dev`.`sales_daily`;
+CREATE OR REPLACE TABLE `reorder-uat`.`inventory_snapshot` AS SELECT * FROM `reorder-dev`.`inventory_snapshot`;
+
+--PROD Tables
+CREATE OR REPLACE TABLE `reorder-prod`.`sku_master` AS SELECT * FROM `reorder-dev`.`sku_master`;
+CREATE OR REPLACE TABLE `reorder-prod`.`sales_daily` AS SELECT * FROM `reorder-dev`.`sales_daily`;
+CREATE OR REPLACE TABLE `reorder-prod`.`inventory_snapshot` AS SELECT * FROM `reorder-dev`.`inventory_snapshot`;

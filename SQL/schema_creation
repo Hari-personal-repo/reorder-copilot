@@ -1,0 +1,23 @@
+USE CATALOG `ro-copilot-catalog`;
+
+CREATE SCHEMA IF NOT EXISTS `reorder-qa`
+COMMENT "Done creating QA";
+
+
+CREATE SCHEMA IF NOT EXISTS `reorder-uat`
+COMMENT "UAT for reorder copilot";
+
+
+CREATE SCHEMA IF NOT EXISTS `reorder-prod`
+COMMENT "PROD db for reroder copilot";
+
+--Volume Creation for Dev
+
+USE SCHEMA `reorder-dev`;
+
+CREATE VOLUME IF NOT EXISTS `reorder-dev`.`reorder-dev-volume`;
+
+
+
+
+
