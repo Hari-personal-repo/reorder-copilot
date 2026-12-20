@@ -8,6 +8,7 @@ pandas = "*"
 numpy = "*"
 python-dotenv = "*"
 databricks-sql-connector = "*"
+pulp = {extras = ["cbc"], version = "*"}
 
 [dev-packages]
 ipykernel = "*"
